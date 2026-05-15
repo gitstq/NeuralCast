@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "neuralcast"
+version = "0.1.0"
+description = "NeuralCast - 轻量级本地AI播客自动化生成引擎 / Lightweight Local AI Podcast Automation Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "NeuralCast Team"},
+]
+keywords = ["podcast", "tts", "ai", "text-to-speech", "edge-tts", "audio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+
+dependencies = [
+    "edge-tts>=6.1.0",
+    "pyttsx3>=2.90",
+]
+
+[project.optional-dependencies]
+rich = ["rich>=13.0.0"]
+audio = ["pydub>=0.25.1"]
+full = [
+    "rich>=13.0.0",
+    "pydub>=0.25.1",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+neuralcast = "neuralcast.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/neuralcast/neuralcast"
+Repository = "https://github.com/neuralcast/neuralcast"
+Issues = "https://github.com/neuralcast/neuralcast/issues"
+
+[tool.setuptools.packages.find]
+include = ["neuralcast*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.coverage.run]
+source = ["neuralcast"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
